@@ -17,7 +17,8 @@ The contributions of this profile are as follows:
 1. **Cross-language math retrieval** (Hindi → English) with translation and ColBERT late interaction, placing in the top 6 at FIRE 2025 [P3].
 2. **Cascaded distillation and structured pruning** that shrink an ear-recognition model by 91% while placing 2nd in both tracks of IEEE UERC 2026 [P2].
 3. **Conversational music recommendation** that fuses CF, audio, visual and lexical retrieval with weighted RRF, at ACM RecSys 2026 [P1].
-4. A citation-aware **medical RAG system** with hallucination guardrails (§4), plus open-source fixes to GPU and recommender-system libraries (§5).
+4. A citation-aware **medical RAG system** with hallucination guardrails, and **research-rigor**, a tool that checks experiments for leakage and misreported metrics (§4).
+5. Merged fixes in open-source GPU-programming, ML-education and recommender-system projects (§5).
 
 I was also selected for **Amazon ML Summer School 2026**. Ask me about hybrid retrieval, reranking, knowledge distillation or model pruning.
 
@@ -33,9 +34,9 @@ I was also selected for **Amazon ML Summer School 2026**. Ask me about hybrid re
 
 | Task | Method | Result | |
 |---|---|---|:-:|
-| **UERC 2026**<br/><sub>edge ear biometrics</sub> | Multi-stage KD: SwinV2 88M → TinyViT 21M → **7.2M**, then Taylor pruning | **2nd, both tracks** · AUC 96.8% · 91% smaller | [P2] |
+| **UERC 2026**<br/><sub>edge ear biometrics</sub> | Multi-stage KD: SwinV2 88M → TinyViT 21M → **7.2M**, then Taylor pruning; a second 5.4M model for Raspberry Pi 4 latency | **2nd, both tracks** · AUC 96.8% · EER 8.2% · 91% smaller | [P2] |
 | **FIRE 2025 CLMIR**<br/><sub>Hindi → English math IR</sub> | Query translation + ColBERT late-interaction retrieval | **Top 6** · MAP 0.148 · nDCG 0.220 | [P3] |
-| **RecSys 2026 Music-CRS**<br/><sub>conversational recsys</sub> | Multi-seed FAISS over CF / audio / visual embeddings + BM25, fused by weighted RRF, with an LLM exact-match extractor | **9th** academic · 25th overall · 47K-track catalog | [P1] |
+| **RecSys 2026 Music-CRS**<br/><sub>conversational recsys</sub> | Multi-seed FAISS over CF / audio / visual embeddings + BM25, fused by weighted RRF, with an LLM exact-match extractor | **9th** academic · 25th overall · nDCG@20 0.32 · 47K-track catalog | [P1] |
 | **Amazon ML Challenge 2026** | | **AIR 312** | |
 
 ### 4 &nbsp; Systems
@@ -44,7 +45,8 @@ I was also selected for **Amazon ML Summer School 2026**. Ask me about hybrid re
 
 | System | Description | Notes | Stack |
 |---|---|---|---|
-| [**QAMed**](https://github.com/this-AR/QAMED) | Citation-aware medical RAG over MBBS textbooks: hybrid BM25 + dense retrieval, CrossEncoder reranking, multi-hop routing, two-tier hallucination guardrails | 86%+ faithfulness · ~1s generation · Redis semantic cache | LLaMA-3.1, LangChain, Qdrant, PubMedBERT, Langfuse |
+| [**QAMed**](https://github.com/this-AR/QAMED) | Citation-aware medical RAG over MBBS textbooks: hybrid BM25 + dense retrieval, CrossEncoder reranking, multi-hop routing, two-tier hallucination guardrails | 86%+ faithfulness · ≥75% grounded · ~1s generation · Redis + Qdrant semantic cache | LLaMA-3.1, LangChain, Qdrant, PubMedBERT, Langfuse |
+| [**research-rigor**](https://github.com/this-AR/research-rigor) | Agent skill + CLI that checks a result against its task, data and run: leakage probes, split overlap, and recomputed Recall@k / nDCG@k, F1, MAE, FMR/FNMR | alpha · zero dependencies | Python |
 | [**sargam-music-crs**](https://github.com/this-AR/sargam-music-crs) | Code for [P1] | 9th academic track | FAISS, BM25, Gemini |
 | [**neetcode-gpt**](https://github.com/this-AR/neetcode-gpt) | A GPT from scratch: gradient descent → self-attention → multi-head attention → transformer blocks → language model | no frameworks | Python, NumPy |
 | [**AI_RESEARCHAGENT**](https://github.com/this-AR/AI_RESEARCHAGENT) | Four-agent pipeline: lead discovery → email generation → workflow review → quality validation | being rebuilt as an evidence-grounded app | CrewAI |
@@ -62,14 +64,18 @@ I was also selected for **Amazon ML Summer School 2026**. Ask me about hybrid re
 
 Upstream contributions. ● merged &nbsp; ○ open
 
-- **[AlphaGPU/leetgpu-challenges](https://github.com/AlphaGPU/leetgpu-challenges)** <sub>★ 1.2k · GPU programming challenges</sub>
+- **[AlphaGPU/leetgpu-challenges](https://github.com/AlphaGPU/leetgpu-challenges)** <sub>★ 1.3k · GPU programming challenges</sub>
   - ● [Make Top-p Sampling deterministic and reproducible](https://github.com/AlphaGPU/leetgpu-challenges/pull/374)
   - ● [Fix JAX reference crash in Speculative Decoding Verification](https://github.com/AlphaGPU/leetgpu-challenges/pull/368)
   - ● [Add challenge structure validator](https://github.com/AlphaGPU/leetgpu-challenges/pull/311)
   - ● [Fix stale `run_challenge.py` flag in docs](https://github.com/AlphaGPU/leetgpu-challenges/pull/367)
   - ○ [Replace the degenerate OLS performance test](https://github.com/AlphaGPU/leetgpu-challenges/pull/377)
   - ○ [Fix Count Array Element perf test range](https://github.com/AlphaGPU/leetgpu-challenges/pull/378)
-- **[sb-ai-lab/RePlay](https://github.com/sb-ai-lab/RePlay)** <sub>★ 417 · end-to-end recommender systems framework</sub>
+  - ○ [Pass a row-major Pi in TurboQuant KV Cache Attention](https://github.com/AlphaGPU/leetgpu-challenges/pull/381)
+- **[TrenTorch/TrenTorch](https://github.com/TrenTorch/TrenTorch)** <sub>★ 971 · ML from first principles: inference, CUDA, deep learning</sub>
+  - ● [Make the prefix-cache question solvable from its starter](https://github.com/TrenTorch/TrenTorch/pull/763)
+  - ● [Let `tren serve --host 0.0.0.0` answer other machines](https://github.com/TrenTorch/TrenTorch/pull/764)
+- **[sb-ai-lab/RePlay](https://github.com/sb-ai-lab/RePlay)** <sub>★ 416 · end-to-end recommender systems framework</sub>
   - ○ [Preserve tensor feature `padding_value` during serialization](https://github.com/sb-ai-lab/RePlay/pull/92)
 - **[Venkatesh-Shukla/The_small_coder](https://github.com/Venkatesh-Shukla/The_small_coder)** <sub>collaborative ML project</sub>
   - ● [Add RAG implementation](https://github.com/Venkatesh-Shukla/The_small_coder/pull/5), plus 2 report PRs
@@ -86,10 +92,11 @@ Retrieval decides what a model gets to see, and compression decides where it get
 
 | | |
 |---|---|
-| Languages | Python, Java |
+| Languages | Python, Java, SQL, Kotlin, TypeScript |
 | Deep learning | PyTorch, TensorFlow / Keras, Hugging Face, scikit-learn, XGBoost |
 | Retrieval & LLMs | LangChain, CrewAI, Qdrant, FAISS, ColBERT, BM25, Langfuse |
 | Serving & data | FastAPI, Streamlit, Redis, SQLite, Pandas, NumPy |
+| Apps | Jetpack Compose, Room, Expo / React Native, Gemini API |
 | Tools | Git, Linux, VS Code |
 
 </details>
@@ -98,6 +105,8 @@ Retrieval decides what a model gets to see, and compression decides where it get
 <summary><b>Appendix B &nbsp; Other work</b></summary>
 <br/>
 
+- [**ascend-fitness**](https://github.com/this-AR/ascend-fitness): offline Android strength tracker with per-exercise ranks, 1,700+ exercises, auto-progression and an optional Gemini coach (Kotlin, Compose)
+- [**caltrack**](https://github.com/this-AR/caltrack): offline calorie and nutrition tracker for Indian food, 1,588 foods from INDB and IFCT, with Gemini photo logging (TypeScript, Expo)
 - [**Deepphenotree-CVPPA**](https://github.com/this-AR/Deepphenotree-CVPPA): plant phenotyping for the CVPPA workshop
 - [**neetcode-practice**](https://github.com/this-AR/neetcode-practice): NeetCode solutions in Java
 - [**FIFA-Player-Analysis**](https://github.com/this-AR/FIFA-Player-Analysis) · [**Stock_analysis**](https://github.com/this-AR/Stock_analysis): data analysis notebooks
