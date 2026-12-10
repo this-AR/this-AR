@@ -6,13 +6,6 @@
 <a href="https://linkedin.com/in/aditya-rai">linkedin</a>
 </sub></p>
 
-<p align="center">
-  <img src="assets/plate-1.jpg" width="100%" alt="Plate I: an antique scientific engraving. A brass magnifying glass hovers over an open library card-catalogue drawer whose cards dissolve into a neural network, surrounded by numbered specimens: an ear, a cochlea, ossicles, a musical score, a circuit chip, an integral, a brain and a violet flower"/>
-</p>
-<p align="center"><sub>
-<b>Plate I.</b> Specimens from the work in this profile. <b>I–III.</b> Auricle, cochlea and ossicles: the ear biometrics of [P2]. <b>IV.</b> A score: conversational music recommendation [P1]. <b>V.</b> Edge silicon, where the 7.2M-parameter model runs [P2]. <b>VI.</b> An integral: Hindi → English math retrieval [P3]. <b>VII.</b> The brain: EEG stress detection (§4). <b>VIII.</b> <i>Viola</i>, for the house colour. <i>Centre:</i> a card catalogue turning into a graph, which is retrieval, the thread through all of it.
-</sub></p>
-
 ---
 
 ### 1 &nbsp; Introduction
@@ -44,13 +37,6 @@ I was also selected for **Amazon ML Summer School 2026**. Ask me about hybrid re
 | **FIRE 2025 CLMIR**<br/><sub>Hindi → English math IR</sub> | Query translation + ColBERT late-interaction retrieval | **Top 6** · MAP 0.148 · nDCG 0.220 | [P3] |
 | **RecSys 2026 Music-CRS**<br/><sub>conversational recsys</sub> | Multi-seed FAISS over CF / audio / visual embeddings + BM25, fused by weighted RRF, with an LLM exact-match extractor | **9th** academic · 25th overall · 47K-track catalog | [P1] |
 | **Amazon ML Challenge 2026** | | **AIR 312** | |
-
-<p align="center">
-  <a href="assets/ear-specimen.stl"><img src="assets/plate-2.jpg" width="240" alt="Plate II: a white plaster anatomical model of a human ear mounted on a round walnut plinth with a brass label"/></a>
-</p>
-<p align="center"><sub>
-<b>Plate II.</b> The subject of [P2], as a museum teaching model. <b>Supplementary S1:</b> <a href="assets/ear-specimen.stl">open the specimen</a> to rotate it in GitHub's 3D viewer.
-</sub></p>
 
 ### 4 &nbsp; Systems
 
